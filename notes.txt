@@ -1,0 +1,60 @@
+I would like to learn kubernetes with some handsone experience.
+
+Requirements:
+
+Environment: Macbook Dev Laptop
+
+Software Components:
+- Min software componentents, one backend api (net core), one web application (angular), one database(postgre). 
+- Create very basic api
+- Create very basic web app
+
+
+Tools need to cover:
+- Talos Linux
+- Helm 
+- ArgoCD / GitOps
+- Kyverno Policies
+-Cilium / eBPF Networking
+- Harbor Registry
+- Vault
+
+
+ I would like to have 4 Phase:
+
+ Phase 1: Terminalogy and basics 
+ Phase 2: Setup - preparation
+ Phase 3: Basic deployment - without any complex scenairo. (only frontend, backend and db - no polic, no argocd etc. no advance networking)
+ Phase 4: Advance deployment: Harbor, argocd, Vault, etc
+
+
+
+Please create me some detailed documentation of my above Requirements. Documentation should be very detaied abd step by step guide. My aim follow the ínstructions to run sample application in K8s environment.
+
+Ask me questions if you have any.
+
+
+Questions to be clarified by aI:
+
+
+Environment & Resources
+
+Docker Desktop or alternative? Are you already running Docker Desktop on your Mac, or would you prefer a lighter alternative like Colima/Podman?
+Mac chip? Apple Silicon (M1/M2/M3/M4) or Intel? This affects some tool choices and image compatibility.
+RAM available? Talos Linux + all these tools can be memory-hungry. How much RAM does your MacBook have? (16GB is tight, 32GB+ is comfortable)
+Local K8s cluster tool preference? For running Talos locally, are you open to using virtualization via QEMU/UTM, or do you want to stay with Docker-based approaches?
+Software Stack
+
+.NET version? Any preference on .NET version for the backend API (e.g., .NET 8, .NET 9)?
+Angular version? Latest (v19) or a specific version?
+How basic is "basic"? For the API — is a single endpoint (e.g., GET /items, POST /items) with PostgreSQL CRUD enough? Same for Angular — just a page that calls the API and displays data?
+Talos Linux Specifics
+
+Cluster size? Are you thinking single-node (simpler, less resources) or multi-node (e.g., 1 control plane + 2 workers) to learn proper cluster concepts?
+Have you used Talos before? Or is this your first time with an immutable/API-driven Linux distro?
+Scope & Depth
+
+Vault — HashiCorp Vault or OpenBao? HashiCorp changed Vault's license (BSL). OpenBao is the open-source fork. Any preference?
+GitOps repo structure? For ArgoCD in Phase 4, do you want a monorepo (app code + K8s manifests together) or a separate GitOps repo?
+Kyverno policies scope? Any specific policies in mind (e.g., enforce resource limits, disallow privileged containers, require labels), or should I pick sensible defaults for learning?
+TLS/Ingress? Do you want to include an ingress controller (like Cilium's built-in ingress or Nginx) with self-signed TLS, or keep it simple with port-forwarding?

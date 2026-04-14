@@ -1,0 +1,62 @@
+<div class="container">
+  <h1>Items App</h1>
+  <p class="subtitle">Kubernetes Learning Project</p>
+
+  <!-- Add Item Form -->
+  <div class="form-section">
+    <h2>Add New Item</h2>
+    <form (ngSubmit)="addItem()">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input
+          id="name"
+          type="text"
+          [(ngModel)]="newItem.name"
+          name="name"
+          required
+          placeholder="Enter item name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="description">Description:</label>
+        <input
+          id="description"
+          type="text"
+          [(ngModel)]="newItem.description"
+          name="description"
+          placeholder="Enter description (optional)"
+        />
+      </div>
+      <button type="submit" [disabled]="!newItem.name">Add Item</button>
+    </form>
+  </div>
+
+  <!-- Items List -->
+  <div class="list-section">
+    <h2>Items ({{ items.length }})</h2>
+
+    @if (loading) {
+      <div class="loading">Loading...</div>
+    }
+
+    @if (error) {
+      <div class="error">{{ error }}</div>
+    }
+
+    @if (items.length === 0 && !loading) {
+      <div class="empty">No items yet. Add one above!</div>
+    }
+
+    <div class="items-list">
+      @for (item of items; track item.id) {
+        <div class="item-card">
+          <div class="item-name">{{ item.name }}</div>
+          @if (item.description) {
+            <div class="item-description">{{ item.description }}</div>
+          }
+          <div class="item-date">Created: {{ item.createdAt | date:'medium' }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
